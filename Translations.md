@@ -1,6 +1,6 @@
 Currently there is a simple implementation of the [i18n](https://github.com/svenfuchs/i18n) library that allows templates to be translated.
 
-## Setup with [default] yaml translations
+## Translation files
 
 Set up the following directory structure inside of the folder that relates to the `base_path`:
 
@@ -11,9 +11,9 @@ components
 │   ├── cy.yml
 ```
 
-The yaml configs must have the extension `.yml`.
+By default, yaml files are used, which will be discussed here. Yaml configs must have the extension `.yml`.
 
-### Yaml structure
+### File structure
 
 The yaml translations files have the following structure:
 
@@ -140,4 +140,15 @@ en:
 and the code looks like:
 ```ruby
 t 'some_key', insert: 'text inserted into a'
+```
+
+## JSON translation files
+
+It is also possible to have translations loaded from JSON-formatted files. The file structure and location are exactly the same, but the file extension must be `.json`.
+
+To use JSON-loaded translations in View::HTML-derived models, you need to use a different translations system. This can be invoked by overriding the method that invokes that system:
+```ruby
+def translator
+  Alephant::Renderer::I18n::Json.new(locale, template_name, translations_path)
+end
 ```

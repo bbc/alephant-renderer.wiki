@@ -1,5 +1,3 @@
-# Translations
-
 Currently there is a simple implementation of the [i18n](https://github.com/svenfuchs/i18n) library that allows templates to be translated.
 
 ## Setup with [default] yaml translations

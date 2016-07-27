@@ -1,5 +1,3 @@
-# Guide to setting up a basic renderer
-
 This gem requires you to have at least one component, which has within it at least one view/template pair.
 
 ```bash

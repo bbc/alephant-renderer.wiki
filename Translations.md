@@ -146,7 +146,7 @@ t 'some_key', insert: 'text inserted into a'
 
 It is also possible to have translations loaded from JSON-formatted files. The file structure and location are exactly the same, but the file extension must be `.json`.
 
-To use JSON-loaded translations in View::HTML-derived models, you need to use a different translations system. This can be invoked by overriding the method that invokes that system:
+To use JSON-loaded translations in View::HTML-derived models, a different translations system needs to be loaded. This is loaded by overriding the method that invokes that system:
 ```ruby
 def translator
   Alephant::Renderer::I18n::Json.new(locale, template_name, translations_path)
